@@ -14,6 +14,7 @@ go.work.sum
 
 # Local Go binaries (if you use `go build -o bin/`)
 go-serve/bin/
+go-serve/*.git
 
 # --- Local reference only (not submitted; requirements live in doc/) ---
 Rust_Go_Application_Assignment.pdf
