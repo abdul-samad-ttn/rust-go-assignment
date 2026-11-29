@@ -18,9 +18,9 @@
 | Field | Value |
 |-------|--------|
 | **Current step** | **3** — Rust `rust-fetch` |
-| **Next task** | **3.2** — **GET `/fetch`** |
-| **Then** | **3.3**–**3.7** (fetch, merge, file write, errors) |
-| **Last finished task** | **3.1** (Axum on **8081**; `constants`; manual curl OK) |
+| **Next task** | **3.3** — concurrent GET posts **1** and **2** |
+| **Then** | **3.4**–**3.7** (merge, file write, errors, full curl verify) |
+| **Last finished task** | **3.2** (`routes.rs`; **GET `/fetch`** stub; curl **200**) |
 
 *Update this box when you finish a step.*
 
@@ -54,6 +54,7 @@
 | 8 | 2026-11-29 | Assignment PDF gitignored; spec lives in **2nd** doc only | Step 2 **2.4** |
 | 9 | 2026-11-29 | `go-serve/`: `go mod init`, stub `main.go`; `go run` prints Hello World | Step 2 **2.2** — **Step 2 complete** |
 | 10 | 2026-11-29 | `rust-fetch`: Axum + Tokio on **8081**; `src/constants.rs`; curl reaches server | Step 3 **3.1** |
+| 11 | 2026-11-29 | `register_routes`; **GET `/fetch`** + `/health` stubs; `curl` **200** on `/fetch` | Step 3 **3.2** |
 | — | — | — | — |
 
 ---
@@ -118,7 +119,7 @@
 | ID | Task | Req | Done |
 |----|------|-----|------|
 | 3.1 | Axum server on **8081** | R-2 | [x] |
-| 3.2 | **GET `/fetch`** | R-3 | [ ] |
+| 3.2 | **GET `/fetch`** | R-3 | [x] |
 | 3.3 | Concurrent GET posts **1** and **2** | R-4 | [ ] |
 | 3.4 | Merge into one collection | R-5 | [ ] |
 | 3.5 | Write **`data/posts.json`** | R-6 | [ ] |

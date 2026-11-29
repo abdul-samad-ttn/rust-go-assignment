@@ -3,9 +3,16 @@ use axum::Router;
 mod constants;
 use constants::SERVER_URL;
 
+mod routes;
+use routes::register_routes; // custom function to add routes
+
 fn create_app() -> Router {
     let router = Router::new();
-    router
+    // our custom function to add url routes into main router;
+    let register_routes = register_routes(router);
+
+    // return the final router after all the routes are added
+    register_routes
 }
 
 #[tokio::main(flavor = "current_thread")]
