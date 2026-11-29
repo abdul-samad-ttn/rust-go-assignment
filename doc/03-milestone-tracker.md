@@ -8,7 +8,7 @@
 | **Pairs with** | [02-design.md](./02-design.md) (**3rd**) on Step 1; **1st** README for layout |
 | **Index** | [00-document-guide.md](./00-document-guide.md) · **IDs:** [04-glossary-and-ids.md](./04-glossary-and-ids.md) |
 
-**Repository:** `rust_go_assignment` · **Remote:** `github.com/abdul-samad-ttn/rust-go-assignment` · **Last updated:** 2026-11-29  
+**Repository:** `rust_go_assignment` · **Remote:** `github.com/abdul-samad-ttn/rust-go-assignment` · **Last updated:** 2026-11-29 (Step 3 core done → Step 4)  
 **How to use:** Work **Step 0 → Step 6** in order. Task IDs: `step.task` (e.g. **1.3** = Step 1, task 3).
 
 ---
@@ -17,10 +17,12 @@
 
 | Field | Value |
 |-------|--------|
-| **Current step** | **3** — Rust `rust-fetch` |
-| **Next task** | **3.5** — write **`data/posts.json`** (same array as HTTP body) |
-| **Then** | **3.6** (error matrix polish) · **3.7** (curl + file verify) |
-| **Last finished task** | **3.4** (merge `Vec<Post>` + **`sort_by_key(id)`**; **`Json`** **200** on `/fetch`) |
+| **Current step** | **4** — Go `go-serve` |
+| **Next task** | **4.1** — HTTP server on port **8080** (`net/http`) |
+| **Then** | **4.2** **`GET /serve`** · **4.3** read root **`data/posts.json`** · **4.5** **G-6** **404** |
+| **Last finished task** | **3.7** — repo-root **`cargo run`**; **`curl /fetch`** **200**; **`data/posts.json`** at root (**D-2**) |
+
+**Rust (Step 3) wrap-up (optional):** **3.6** — align worker / I/O error strings with **3rd** doc §4 (**R-E1**–**R-E7**); can do before Step 5 or in parallel with Go.
 
 *Update this box when you finish a step.*
 
@@ -33,8 +35,8 @@
 | **0** | P0 | Requirements gathering | **Done** | **2nd** | 0.1 – 0.5 |
 | **1** | P1 | Design & decisions | **Done** | **3rd** | 1.1 – 1.7 |
 | **2** | P2 | Repository scaffold | **Done** | **4th** + **1st** | 2.1 – 2.5 |
-| **3** | P3 | Rust `rust-fetch` | **In progress** | **4th** + **2nd** §1 | 3.1 – 3.7 |
-| **4** | P4 | Go `go-serve` | Not started | **4th** + **2nd** §2 | 4.1 – 4.7 |
+| **3** | P3 | Rust `rust-fetch` | **Done** (core); **3.6** polish optional | **4th** + **2nd** §1 | 3.1 – 3.7 |
+| **4** | P4 | Go `go-serve` | **In progress** | **4th** + **2nd** §2 | 4.1 – 4.7 |
 | **5** | P5 | Integration & acceptance | Not started | **4th** + **2nd** §7 | 5.1 – 5.5 |
 | **6** | P6 | Submission | Not started | **4th** + **1st** | 6.1 – 6.3 |
 
@@ -57,6 +59,9 @@
 | 11 | 2026-11-29 | `register_routes`; **GET `/fetch`** + `/health` stubs; `curl` **200** on `/fetch` | Step 3 **3.2** |
 | 12 | 2026-11-29 | **GET `/fetch`**: `std::thread` + **mpsc** + **reqwest blocking**; merge + sort; **`Json`** response (**D-4**); route → `fetch_posts_handler` | Step 3 **3.3**–**3.4** |
 | 13 | 2026-11-29 | **reqwest** `rustls-tls`; **guides/setup-and-run.md**; README run commands | Portable clone / **NFR-2** |
+| 14 | 2026-11-29 | **`util/file_system`**: `create_dir_all` + `fs::write`; **`to_string_pretty`** → file + HTTP body (**R-6**, **D-4**) | Step 3 **3.5** |
+| 15 | 2026-11-29 | Run from **repo root** (**D-2**); **`data/posts.json`** next to `rust-fetch/` / `go-serve/` | Step 3 **3.7** |
+| 16 | 2026-11-29 | **1st** README: root **`cargo run --manifest-path`** + **`curl`** + **`cat data/posts.json`** | **NFR-2** / Step 6 **6.2** (partial) |
 | — | — | — | — |
 
 ---
@@ -124,13 +129,13 @@
 | 3.2 | **GET `/fetch`** | R-3 | [x] |
 | 3.3 | Concurrent GET posts **1** and **2** | R-4 | [x] |
 | 3.4 | Merge into one collection | R-5 | [x] |
-| 3.5 | Write **`data/posts.json`** | R-6 | [ ] |
+| 3.5 | Write **`data/posts.json`** | R-6 | [x] |
 | 3.6 | HTTP / JSON / I/O errors | R-7 | [ ] |
-| 3.7 | Manual verify (curl → file) | — | [ ] |
+| 3.7 | Manual verify (curl → file) | — | [x] |
 
-**Step 3 acceptance:** **ACC-1** + **3rd** doc §4 where applicable.
+**Step 3 acceptance:** **ACC-1** satisfied for happy path (concurrent fetch, root file, **200** response).
 
-**In progress notes:** **3.6** — channel / worker / join paths return **502** / **500** with `ErrorBody`; align worker strings with **3rd** §4 (**R-E1**–**R-E3**) and add **R-E5**–**R-E7** when **3.5** lands. **3.7** — `curl` JSON **200** verified; file check pending **3.5**.
+**Notes:** **3.6** optional polish — basic **502** / **500** + `ErrorBody` in place; tighten messages to **3rd** §4 (**R-E1**–**R-E7**, e.g. `{e}` in `file_system` write errors) before Step 5. Success body is pretty-printed JSON (`to_string_pretty`), same bytes written to disk.
 
 ---
 
@@ -161,7 +166,7 @@
 | 5.2 | Go before fetch → **ACC-3** | [ ] |
 | 5.3 | Error paths (network, corrupt file) | [ ] |
 | 5.4 | **2nd** doc §7 — **ACC-1** – **ACC-5** | [ ] |
-| 5.5 | **1st** README — setup/run commands | [ ] |
+| 5.5 | **1st** README — setup/run commands | [x] |
 
 **Exit criteria (Step 5):** Every **ACC-x** checked.
 
@@ -174,6 +179,8 @@
 | 6.1 | Repository **public** on GitHub | [x] |
 | 6.2 | **1st** README: clone, build, curl | [ ] |
 | 6.3 | Submit repo URL per brief | [ ] |
+
+**Note:** **6.2** — Rust + root **`data/posts.json`** runbook is in **1st** README; finish after Go **`/serve`** commands are added.
 
 ---
 

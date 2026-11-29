@@ -19,7 +19,7 @@
 |------|------|--------|
 | **1st** | README (this file) | Overview |
 | **2nd** | [doc/01-requirements.md](./doc/01-requirements.md) | Step 0 — requirements (**done**) |
-| **3rd** | [doc/02-design.md](./doc/02-design.md) | Step 1 — design (**next**) |
+| **3rd** | [doc/02-design.md](./doc/02-design.md) | Step 1 — design (**done**) |
 | **4th** | [doc/03-milestone-tracker.md](./doc/03-milestone-tracker.md) | Steps 0–6 — checklists |
 | **Ref** | [doc/04-glossary-and-ids.md](./doc/04-glossary-and-ids.md) | IDs (**R-x**, **D-x**) and abbreviations |
 
@@ -39,7 +39,7 @@ Follow **Steps 0 → 6**. Each step maps to a phase in the **4th** doc (`P0` …
 | **5** | P5 | Integration | **2nd** §7 **ACC-x** |
 | **6** | P6 | Public GitHub + README | **4th** Step 6 |
 
-**You are here:** **Step 0** complete → next **Step 1** → open **3rd** doc.
+**You are here:** **Step 3** (Rust) core **done** → active **Step 4** (Go `go-serve`) → see **4th** doc **“You are here”**.
 
 Task IDs: **1.3** = Step 1, task 3. Acceptance: **ACC-1** … **ACC-5** in **2nd** doc §7.
 
@@ -89,8 +89,10 @@ rust_go_assignment/         # repo root
 
 ### Runtime workflow (Steps 3–5)
 
-1. Start Rust on **8081** → `GET /fetch`  
-2. Start Go on **8080** → `GET /serve`  
+Run both services with **cwd = repo root** (see **Clone, build, and run** below).
+
+1. Start Rust on **8081** → `GET /fetch` → writes **`data/posts.json`** at repo root  
+2. Start Go on **8080** → `GET /serve` → reads the same file  
 
 ---
 
@@ -98,14 +100,35 @@ rust_go_assignment/         # repo root
 
 **Full runbook:** [doc/guides/setup-and-run.md](./doc/guides/setup-and-run.md) — prerequisites, commands, **troubleshooting** (e.g. OpenSSL / `pkg-config` errors).
 
-**Quick start** (from repo root after clone):
+**Important (path D-2):** `data/posts.json` is resolved relative to the **repository root**. Run **all** commands below after `cd` into the clone root (`rust_go_assignment/`). Do **not** `cd rust-fetch` before `cargo run` — that writes `rust-fetch/data/posts.json` instead of the shared file Go expects.
+
+**Terminal 1 — Rust** (port **8081**):
 
 ```bash
-cargo run --manifest-path rust-fetch/Cargo.toml    # :8081
-go run ./go-serve                                   # :8080
+cd rust_go_assignment   # repo root — required
+cargo run --manifest-path rust-fetch/Cargo.toml
 ```
 
-**Cross-platform:** Same steps on **Windows, macOS, and Linux** — `reqwest` uses **rustls** (no system OpenSSL dev packages). See the setup guide for OS-specific tips (PowerShell, WSL, MSVC).
+**Terminal 2 — populate file, then check** (still from repo root):
+
+```bash
+curl -i http://127.0.0.1:8081/fetch
+curl -i http://127.0.0.1:8081/health
+ls -la data/posts.json
+cat data/posts.json
+```
+
+Expect **200** on `/fetch`, and `data/posts.json` **next to** `rust-fetch/` and `go-serve/` (not inside `rust-fetch/`).
+
+**Terminal 3 — Go** (port **8080**, after `posts.json` exists):
+
+```bash
+cd rust_go_assignment   # repo root — required
+go run ./go-serve
+curl -i http://127.0.0.1:8080/serve
+```
+
+**Cross-platform:** Same steps on **Windows, macOS, and Linux** — `reqwest` uses **rustls** (no system OpenSSL dev packages). On Windows PowerShell, use `curl.exe` if `curl` is aliased. See the setup guide for OS-specific tips (PowerShell, WSL, MSVC).
 
 ---
 
@@ -128,11 +151,13 @@ Public GitHub URL; README with setup/run; layout as above (or documented equival
 | Step | Area | State |
 |------|------|--------|
 | 0 | Requirements (**2nd** doc) | **Done** |
-| 1 | Design (**3rd** doc) | Not started |
-| 2 | Scaffold | Not started |
-| 3 | `rust-fetch` | Not started |
-| 4 | `go-serve` | Not started |
+| 1 | Design (**3rd** doc) | **Done** |
+| 2 | Scaffold | **Done** |
+| 3 | `rust-fetch` — `GET /fetch`, threads, root **`data/posts.json`** | **Done** (optional **3.6** error-string polish) |
+| 4 | `go-serve` — `GET /serve` | **Next** |
 | 5 | Integration | Not started |
-| 6 | GitHub | Not started |
+| 6 | GitHub + README submit | **In progress** (repo public; README runbook for Rust) |
 
-*Last updated: 2026-11-26 — ranked docs `00`–`03` in `doc/`; no service code yet.*
+*Last updated: 2026-11-29 — Rust fetch + file write verified from repo root (**D-2**).*
+
+**Detail:** [doc/03-milestone-tracker.md](./doc/03-milestone-tracker.md) implementation log + task checkboxes.

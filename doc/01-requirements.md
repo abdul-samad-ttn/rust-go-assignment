@@ -9,7 +9,7 @@
 | **Index** | [00-document-guide.md](./00-document-guide.md) · **IDs:** [04-glossary-and-ids.md](./04-glossary-and-ids.md) |
 
 **Source of truth:** This document (requirements captured from the team assignment brief).  
-**Tasks:** [03-milestone-tracker.md](./03-milestone-tracker.md) · **Status:** Step **0** complete (2026-11-26).
+**Tasks:** [03-milestone-tracker.md](./03-milestone-tracker.md) · **Status:** Steps **0–2** done · Step **3** (Rust **R-1**–**R-6**, **3.7**) done · **Next:** Step **4** (Go **G-1**–**G-7**) — 2026-11-29.
 
 ---
 

@@ -92,7 +92,7 @@ On **Windows PowerShell**, if `curl` is an alias, use `curl.exe` explicitly.
 
 ### File path **D-2** on every OS
 
-When you implement file write (**3.5**), use a path **relative to repo root**, e.g. `data/posts.json` (forward slashes are fine on Windows in Rust/Go). **Always start** both servers with **cwd = repo root** as above so `data/` lands next to `rust-fetch/` and `go-serve/`, not inside a crate folder.
+Rust writes **`data/posts.json`** at repo root (**Step 3.5** done). Path in code: **`data/posts.json`** relative to **cwd** (forward slashes are fine on Windows in Rust/Go). **Always start** both servers with **cwd = repo root** as above so `data/` lands next to `rust-fetch/` and `go-serve/`, not inside a crate folder.
 
 **Optional:** WSL on Windows — clone and run **inside Linux** (WSL); treat as Linux row in the table above.
 

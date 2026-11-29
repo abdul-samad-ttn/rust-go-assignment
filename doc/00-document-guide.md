@@ -10,7 +10,7 @@ Use this list so filenames and ranks always match the build order.
 |------|----------|------------|-------------|
 | **1st** | [README.md](../README.md) | All | Start here; overview, Steps 0–6, submission |
 | **2nd** | [01-requirements.md](./01-requirements.md) | **Step 0** (done) | What Rust, Go, and layout must do (**R-x**, **G-x**, **ACC-x**) |
-| **3rd** | [02-design.md](./02-design.md) | **Step 1** (next) | Decisions **D-1 … D-7** before any code |
+| **3rd** | [02-design.md](./02-design.md) | **Step 1** (done) | Decisions **D-1 … D-7** before any code |
 | **4th** | [03-milestone-tracker.md](./03-milestone-tracker.md) | **Steps 0–6** | Check off tasks daily; update **“You are here”** |
 | **Ref** | [04-glossary-and-ids.md](./04-glossary-and-ids.md) | Anytime | What **R-x**, **D-x**, **P3**, **1.4**, abbrs mean |
 | **Runbook** | [guides/setup-and-run.md](./guides/setup-and-run.md) | Step 2+ / **6** | Clone, build, run, **troubleshooting** for new machines |
@@ -53,6 +53,8 @@ doc/
 1. **1st** — README  
 2. **2nd** — `01-requirements` (skim §1–§4, §7)  
 3. **4th** — `03-milestone-tracker` (bookmark; check tasks as you go)  
-4. **3rd** — `02-design` when you start **Step 1**
+4. **3rd** — `02-design` when you start **Step 1** (reference during implementation)
 
-*Last updated: 2026-11-27*
+**Build progress (2026-11-29):** Steps **0–3** (Rust core) complete · **Step 4** (Go) active — see **4th** tracker **“You are here”**.
+
+*Last updated: 2026-11-29*

@@ -4,7 +4,7 @@ use std::sync::mpsc;
 use std::thread;
 
 use axum::Json;
-use axum::http::StatusCode;
+use axum::http::{StatusCode, header};
 use serde::Serialize;
 
 use reqwest::blocking::Client;
@@ -12,13 +12,10 @@ use reqwest::blocking::Client;
 use crate::models::posts::Post;
 
 // to use constants
-use crate::constants::{POST_1_URL, POST_2_URL};
+use crate::constants::{POST_1_URL, POST_2_URL, POSTS_FILE_PATH};
 
 // utility function to write the posts data into the json file as an array of object
 use crate::util::file_system::write_posts_file;
-
-const DATA_DIR: &str = "data";
-const POSTS_FILE_PATH: &str = "data/posts.json";
 
 #[derive(Serialize)]
 pub struct ErrorBody {
@@ -45,8 +42,10 @@ fn fetch_post_by_id(client: &Client, url: &str, post_id: u64) -> Result<Post, St
         .map_err(|_| format!("Invalid JSON received"))
 }
 
-pub async fn fetch_posts_handler()
--> Result<(StatusCode, Json<Vec<Post>>), (StatusCode, Json<ErrorBody>)> {
+pub async fn fetch_posts_handler() -> Result<
+    (StatusCode, [(header::HeaderName, &'static str); 1], String),
+    (StatusCode, Json<ErrorBody>),
+> {
     println!("Created a fetch posts handle functions");
 
     let (tx, rx) = mpsc::channel::<Result<Post, String>>();
@@ -108,7 +107,7 @@ pub async fn fetch_posts_handler()
         )
     })?;
 
-    let bytes = serde_json::to_vec_pretty(&posts).map_err(|_| {
+    let json = serde_json::to_string_pretty(&posts).map_err(|_| {
         (
             StatusCode::INTERNAL_SERVER_ERROR,
             Json(ErrorBody {
@@ -117,14 +116,16 @@ pub async fn fetch_posts_handler()
         )
     })?;
 
-    println!("Writing to file {POSTS_FILE_PATH} {:?}", bytes);
-
-    write_posts_file(POSTS_FILE_PATH, &bytes).map_err(|reason| {
+    write_posts_file(POSTS_FILE_PATH, json.as_bytes()).map_err(|reason| {
         (
             StatusCode::INTERNAL_SERVER_ERROR,
             Json(ErrorBody { error: reason }),
         )
     })?;
 
-    Ok((StatusCode::OK, Json(posts)))
+    Ok((
+        StatusCode::OK,
+        [(header::CONTENT_TYPE, "application/json")],
+        json,
+    ))
 }

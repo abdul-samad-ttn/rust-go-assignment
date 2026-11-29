@@ -3,7 +3,7 @@
 | | |
 |--|--|
 | **Document rank** | **3rd** of 4 · **2nd** in `doc/` (design phase) |
-| **Build step** | **Step 1** — complete · **Step 2** next |
+| **Build step** | **Step 1** — complete · **Rust (Step 3)** implemented per **D-3** / **D-2** · **Go (Step 4)** next |
 | **Read after** | [01-requirements.md](./01-requirements.md) (**2nd**) |
 | **Read with** | [03-milestone-tracker.md](./03-milestone-tracker.md) (**4th**) tasks **1.1**–**1.7** |
 | **Index** | [00-document-guide.md](./00-document-guide.md) · **IDs:** [04-glossary-and-ids.md](./04-glossary-and-ids.md) |
