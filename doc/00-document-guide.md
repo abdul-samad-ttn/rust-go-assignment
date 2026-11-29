@@ -55,6 +55,8 @@ doc/
 3. **4th** — `03-milestone-tracker` (bookmark; check tasks as you go)  
 4. **3rd** — `02-design` when you start **Step 1** (reference during implementation)
 
-**Build progress (2026-11-29):** Steps **0–3** (Rust core) complete · **Step 4** (Go) active — see **4th** tracker **“You are here”**.
+**Build progress (2026-11-29):** Steps **0–5** complete for evaluation happy path (**ACC-1**–**ACC-4**, **T-1**–**T-3**) · **Step 6** — submit repo URL.
 
-*Last updated: 2026-11-29*
+**New clone?** Start with **1st** README **Quick start** or [guides/setup-and-run.md](./guides/setup-and-run.md).
+
+*Last updated: 2026-11-29 (post E2E curl verification).*

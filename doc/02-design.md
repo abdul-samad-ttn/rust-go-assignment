@@ -3,7 +3,7 @@
 | | |
 |--|--|
 | **Document rank** | **3rd** of 4 · **2nd** in `doc/` (design phase) |
-| **Build step** | **Step 1** — complete · **Rust (Step 3)** implemented per **D-3** / **D-2** · **Go (Step 4)** next |
+| **Build step** | **Steps 1–5** (happy path) complete · **T-1**–**T-3** verified 2026-11-29 · **Step 6** submit |
 | **Read after** | [01-requirements.md](./01-requirements.md) (**2nd**) |
 | **Read with** | [03-milestone-tracker.md](./03-milestone-tracker.md) (**4th**) tasks **1.1**–**1.7** |
 | **Index** | [00-document-guide.md](./00-document-guide.md) · **IDs:** [04-glossary-and-ids.md](./04-glossary-and-ids.md) |
@@ -124,14 +124,14 @@ Use `<reason>` from `Display`/`to_string()` on the error in dev; trim overly lon
 
 **No automated tests** for this assignment (owner decision). Execute manually in Steps 3–5.
 
-| # | When | Action | Expected |
-|---|------|--------|----------|
-| T-1 | Step 4+ | Go only: `curl -i localhost:8080/serve` (no file) | **404** + **G-6** |
-| T-2 | Step 3 | Rust: `curl -i localhost:8081/fetch` | **200**; `data/posts.json` exists; array length 2 |
-| T-3 | Step 5 | After T-2: `curl -i localhost:8080/serve` | **200**; body matches file |
-| T-4 | Step 5 | Invalid JSON in `data/posts.json` | Go **G-E3** (500) |
-| T-5 | Step 5 | Disconnect network; Rust `/fetch` | Rust **R-E1** (502); file unchanged or absent |
-| T-6 | Step 5 | Read-only `data/` or remove write permission | Rust **R-E6** or Go **G-E2** as applicable |
+| # | When | Action | Expected | Done? |
+|---|------|--------|----------|-------|
+| T-1 | Step 4+ | Go only: `curl -i localhost:8080/serve` (no file) | **404** + **G-6** | [x] 2026-11-29 |
+| T-2 | Step 3 | Rust: `curl -i localhost:8081/fetch` | **200**; `data/posts.json` exists; array length 2 | [x] 2026-11-29 |
+| T-3 | Step 5 | After T-2: `curl -i localhost:8080/serve` | **200**; body matches file | [x] 2026-11-29 |
+| T-4 | Step 5 | Invalid JSON in `data/posts.json` | Go **G-E3** (500) | [ ] optional |
+| T-5 | Step 5 | Disconnect network; Rust `/fetch` | Rust **R-E1** (502); file unchanged or absent | [ ] optional |
+| T-6 | Step 5 | Read-only `data/` or remove write permission | Rust **R-E6** or Go **G-E2** as applicable | [ ] optional |
 
 ---
 
@@ -143,7 +143,7 @@ Use `<reason>` from `Display`/`to_string()` on the error in dev; trim overly lon
 |---|------|--------|
 | 1 | Rust crates | **axum** (server/router), **tokio** (Axum runtime), **reqwest** (**rustls-tls**, blocking in worker threads per **D-3**) — avoids system OpenSSL on clone; see **guides/setup-and-run.md**, **serde** / **serde_json**; **std::thread** + **std::sync::mpsc** (or equivalent) |
 | 2 | Go | **stdlib only** — `net/http`, `encoding/json`, `os` |
-| 3 | Run cwd | **Repository root** so `data/posts.json` resolves on any clone |
-| 4 | Run commands | Document in README in Step 2/6, e.g. `cargo run` from `rust-fetch/`, `go run .` from `go-serve/` **if** each binary joins path to `../data/posts.json` **or** both invoked from root with documented flags—**implement one approach and document it** |
+| 3 | Run cwd | **Repository root** so `data/posts.json` resolves on any clone (**D-2**) |
+| 4 | Run commands | **Rust:** `cargo run --manifest-path rust-fetch/Cargo.toml` from root · **Go:** `go run ./go-serve` from root with committed **`go.work`** (`use ./go-serve`) |
 
-**Open implementation detail (your call in Step 2–3):** Either (A) always `chdir` to repo root in README, or (B) each app builds path `../data/posts.json` from its crate/module dir. **D-2** requires both binaries agree on the **same file**.
+**Decision recorded (2026-11-29):** Approach **(A)** — always document **repo root** as cwd; Go module stays in `go-serve/`; root **`go.work`** avoids `cd go-serve` and keeps the same `data/posts.json` path as Rust.

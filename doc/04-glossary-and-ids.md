@@ -6,7 +6,7 @@
 | **Read when** | You see an ID (`R-3`, **D-2**, `1.4`, **P3**) and need meaning |
 | **Index** | [00-document-guide.md](./00-document-guide.md) |
 
-*Last updated: 2026-11-27*
+*Last updated: 2026-11-29*
 
 ---
 
@@ -102,6 +102,7 @@ Defined in [02-design.md](./02-design.md) §2.
 | **`GET /serve`** | Go route that reads `data/posts.json` and returns JSON |
 | **`data/posts.json`** | Shared persistence file (assignment spec filename; plural **posts**) |
 | **repo root** | Top of `rust_go_assignment/` (parent of `rust-fetch/`, `go-serve/`, `data/`) |
+| **`go.work`** | Go workspace file at **repo root**; `use ./go-serve` so `go run ./go-serve` works without `cd go-serve` (**D-2**) |
 | **JSONPlaceholder** | `https://jsonplaceholder.typicode.com` — upstream for posts **1** and **2** |
 
 ---
@@ -133,9 +134,12 @@ Defined in [02-design.md](./02-design.md) §2.
 | **ACC-3** | Go 404 when file missing (**G-6** text) |
 | **D-2** | Where `data/posts.json` lives |
 | **R-E6** | Rust failed to write the file |
-| **Step 4** | Implement Go service |
+| **Step 4** | Go `GET /serve` (done) |
+| **Step 5** | Integration / **ACC-x** / manual **T-x** tests |
+| **Step 6** | Public GitHub + submit URL |
 | **4th doc** | Milestone tracker |
-| **2nd doc §7** | Acceptance checklist |
+| **2nd doc §7** | Acceptance checklist (with verified column) |
+| **`go.work`** | Run Go from repo root — **1st** README · setup guide |
 
 ---
 

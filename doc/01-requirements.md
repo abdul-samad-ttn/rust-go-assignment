@@ -9,13 +9,15 @@
 | **Index** | [00-document-guide.md](./00-document-guide.md) · **IDs:** [04-glossary-and-ids.md](./04-glossary-and-ids.md) |
 
 **Source of truth:** This document (requirements captured from the team assignment brief).  
-**Tasks:** [03-milestone-tracker.md](./03-milestone-tracker.md) · **Status:** Steps **0–2** done · Step **3** (Rust **R-1**–**R-6**, **3.7**) done · **Next:** Step **4** (Go **G-1**–**G-7**) — 2026-11-29.
+**Tasks:** [03-milestone-tracker.md](./03-milestone-tracker.md) · **Status:** Steps **0–5** (happy path) done · **Next:** Step **6** submit URL — 2026-11-29.
+
+**Run from repo root:** Rust — `cargo run --manifest-path rust-fetch/Cargo.toml` · Go — `go run ./go-serve` (needs root **`go.work`**). See **1st** README · [guides/setup-and-run.md](./guides/setup-and-run.md).
 
 ---
 
 ## §1 — Functional requirements — Rust (`rust-fetch`)
 
-Implement in **Step 3**. Tracker tasks **3.1** – **3.6**.
+Implement in **Step 3**. Tracker tasks **3.1** – **3.6**. **Status:** Implemented (core) — 2026-11-29.
 
 | ID | Requirement |
 |----|-------------|
@@ -31,7 +33,7 @@ Implement in **Step 3**. Tracker tasks **3.1** – **3.6**.
 
 ## §2 — Functional requirements — Go (`go-serve`)
 
-Implement in **Step 4**. Tracker tasks **4.1** – **4.6**.
+Implement in **Step 4**. Tracker tasks **4.1** – **4.7**. **Status:** Implemented — 2026-11-29.
 
 | ID | Requirement |
 |----|-------------|
@@ -101,10 +103,10 @@ Track answers in [02-design.md](./02-design.md) as **D-1** … **D-7**.
 
 Cross-check with tracker **5.4**. IDs match evaluation wording.
 
-| ID | Criterion | Step |
-|----|-----------|------|
-| **ACC-1** | Rust: `GET /fetch` on **8081**, concurrent fetch, writes `data/posts.json` | 3 |
-| **ACC-2** | Go: `GET /serve` on **8080** returns JSON from file | 4 |
-| **ACC-3** | Go: missing file → **404** + **G-6** payload | 4 |
-| **ACC-4** | Repository layout + README | 2, 5, 6 |
-| **ACC-5** | Error handling both services (**NFR-4**) | 3, 4, 5 |
+| ID | Criterion | Step | Verified (2026-11-29) |
+|----|-----------|------|-------------------------|
+| **ACC-1** | Rust: `GET /fetch` on **8081**, concurrent fetch, writes `data/posts.json` | 3 | **Yes** — `curl /fetch` **200**; 2 posts; root `data/posts.json` |
+| **ACC-2** | Go: `GET /serve` on **8080** returns JSON from file | 4 | **Yes** — `curl /serve` **200** after fetch |
+| **ACC-3** | Go: missing file → **404** + **G-6** payload | 4 | **Yes** — Go before Rust / no file (**T-1**) |
+| **ACC-4** | Repository layout + README | 2, 5, 6 | **Yes** — layout + **1st** README + setup guide |
+| **ACC-5** | Error handling both services (**NFR-4**) | 3, 4, 5 | **Partial** — **G-6**, read **500**; optional **T-4**–**T-6** in tracker **5.3** |
