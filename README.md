@@ -94,6 +94,21 @@ rust_go_assignment/         # repo root
 
 ---
 
+## Clone, build, and run (any machine)
+
+**Full runbook:** [doc/guides/setup-and-run.md](./doc/guides/setup-and-run.md) — prerequisites, commands, **troubleshooting** (e.g. OpenSSL / `pkg-config` errors).
+
+**Quick start** (from repo root after clone):
+
+```bash
+cargo run --manifest-path rust-fetch/Cargo.toml    # :8081
+go run ./go-serve                                   # :8080
+```
+
+**Cross-platform:** Same steps on **Windows, macOS, and Linux** — `reqwest` uses **rustls** (no system OpenSSL dev packages). See the setup guide for OS-specific tips (PowerShell, WSL, MSVC).
+
+---
+
 ## Submission (evaluation)
 
 Public GitHub URL; README with setup/run; layout as above (or documented equivalent).

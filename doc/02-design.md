@@ -141,7 +141,7 @@ Use `<reason>` from `Display`/`to_string()` on the error in dev; trim overly lon
 
 | # | Area | Choice |
 |---|------|--------|
-| 1 | Rust crates | **axum** (server/router), **tokio** (Axum runtime), **reqwest** (HTTP client; blocking in worker threads per **D-3**), **serde** / **serde_json**; **std::thread** + **std::sync::mpsc** (or equivalent) |
+| 1 | Rust crates | **axum** (server/router), **tokio** (Axum runtime), **reqwest** (**rustls-tls**, blocking in worker threads per **D-3**) — avoids system OpenSSL on clone; see **guides/setup-and-run.md**, **serde** / **serde_json**; **std::thread** + **std::sync::mpsc** (or equivalent) |
 | 2 | Go | **stdlib only** — `net/http`, `encoding/json`, `os` |
 | 3 | Run cwd | **Repository root** so `data/posts.json` resolves on any clone |
 | 4 | Run commands | Document in README in Step 2/6, e.g. `cargo run` from `rust-fetch/`, `go run .` from `go-serve/` **if** each binary joins path to `../data/posts.json` **or** both invoked from root with documented flags—**implement one approach and document it** |

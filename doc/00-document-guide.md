@@ -13,6 +13,7 @@ Use this list so filenames and ranks always match the build order.
 | **3rd** | [02-design.md](./02-design.md) | **Step 1** (next) | Decisions **D-1 … D-7** before any code |
 | **4th** | [03-milestone-tracker.md](./03-milestone-tracker.md) | **Steps 0–6** | Check off tasks daily; update **“You are here”** |
 | **Ref** | [04-glossary-and-ids.md](./04-glossary-and-ids.md) | Anytime | What **R-x**, **D-x**, **P3**, **1.4**, abbrs mean |
+| **Runbook** | [guides/setup-and-run.md](./guides/setup-and-run.md) | Step 2+ / **6** | Clone, build, run, **troubleshooting** for new machines |
 
 The assignment brief is **not** in this repository; use **2nd** doc as the spec for build and submission.
 
