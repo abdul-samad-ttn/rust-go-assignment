@@ -1,9 +1,20 @@
 package main
 
 import (
-	"fmt"
+	"log"
+	"net/http"
+
+	app_constants "github.com/abdul-samad-ttn/rust-go-assignment.git/internal/constants"
+	handler "github.com/abdul-samad-ttn/rust-go-assignment.git/internal/handler/routesHandler"
 )
 
 func main() {
-	fmt.Println("Hello World")
+
+	router := http.NewServeMux()
+	// RegisterRouter
+	handler.RegisterRouter(router)
+
+	log.Println("listening on port", app_constants.Port)
+	log.Fatal(http.ListenAndServe(app_constants.ServerAddress, router))
+
 }

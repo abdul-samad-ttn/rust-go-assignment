@@ -9,8 +9,8 @@
 *.dylib
 *.test
 *.out
-go.work
-go.work.sum
+# go.work is COMMITTED at repo root (clone-friendly). Do not ignore it.
+# go.work.sum
 
 # Local Go binaries (if you use `go build -o bin/`)
 go-serve/bin/
