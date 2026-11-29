@@ -1,18 +1,22 @@
 use axum::Router;
 
+// Shared config (bind address, upstream URLs) — one place to change ports/paths (R-2, D-2).
 mod constants;
 use constants::SERVER_URL;
 
+// HTTP path → handler wiring only; keeps main focused on starting the server.
 mod routes;
-use routes::register_routes; // custom function to add routes
+use routes::register_routes;
+
+// `mod` here registers the folder with the compiler (via each folder’s `mod.rs`).
+// Handler and model code can then be imported anywhere as `crate::handlers::…` / `crate::models::…`.
+mod handlers;
+mod models;
 
 fn create_app() -> Router {
     let router = Router::new();
-    // our custom function to add url routes into main router;
-    let register_routes = register_routes(router);
-
-    // return the final router after all the routes are added
-    register_routes
+    // `register_routes` takes ownership of `router` and returns the chained router; do not use `router` again after the call.
+    register_routes(router)
 }
 
 #[tokio::main(flavor = "current_thread")]
