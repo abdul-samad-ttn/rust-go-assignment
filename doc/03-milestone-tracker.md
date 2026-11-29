@@ -18,9 +18,9 @@
 | Field | Value |
 |-------|--------|
 | **Current step** | **3** — Rust `rust-fetch` |
-| **Next task** | **3.3** — concurrent GET posts **1** and **2** |
-| **Then** | **3.4**–**3.7** (merge, file write, errors, full curl verify) |
-| **Last finished task** | **3.2** (`routes.rs`; **GET `/fetch`** stub; curl **200**) |
+| **Next task** | **3.5** — write **`data/posts.json`** (same array as HTTP body) |
+| **Then** | **3.6** (error matrix polish) · **3.7** (curl + file verify) |
+| **Last finished task** | **3.4** (merge `Vec<Post>` + **`sort_by_key(id)`**; **`Json`** **200** on `/fetch`) |
 
 *Update this box when you finish a step.*
 
@@ -55,6 +55,8 @@
 | 9 | 2026-11-29 | `go-serve/`: `go mod init`, stub `main.go`; `go run` prints Hello World | Step 2 **2.2** — **Step 2 complete** |
 | 10 | 2026-11-29 | `rust-fetch`: Axum + Tokio on **8081**; `src/constants.rs`; curl reaches server | Step 3 **3.1** |
 | 11 | 2026-11-29 | `register_routes`; **GET `/fetch`** + `/health` stubs; `curl` **200** on `/fetch` | Step 3 **3.2** |
+| 12 | 2026-11-29 | **GET `/fetch`**: `std::thread` + **mpsc** + **reqwest blocking**; merge + sort; **`Json`** response (**D-4**); route → `fetch_posts_handler` | Step 3 **3.3**–**3.4** |
+| 13 | 2026-11-29 | **reqwest** `rustls-tls`; **guides/setup-and-run.md**; README run commands | Portable clone / **NFR-2** |
 | — | — | — | — |
 
 ---
@@ -120,13 +122,15 @@
 |----|------|-----|------|
 | 3.1 | Axum server on **8081** | R-2 | [x] |
 | 3.2 | **GET `/fetch`** | R-3 | [x] |
-| 3.3 | Concurrent GET posts **1** and **2** | R-4 | [ ] |
-| 3.4 | Merge into one collection | R-5 | [ ] |
+| 3.3 | Concurrent GET posts **1** and **2** | R-4 | [x] |
+| 3.4 | Merge into one collection | R-5 | [x] |
 | 3.5 | Write **`data/posts.json`** | R-6 | [ ] |
 | 3.6 | HTTP / JSON / I/O errors | R-7 | [ ] |
 | 3.7 | Manual verify (curl → file) | — | [ ] |
 
 **Step 3 acceptance:** **ACC-1** + **3rd** doc §4 where applicable.
+
+**In progress notes:** **3.6** — channel / worker / join paths return **502** / **500** with `ErrorBody`; align worker strings with **3rd** §4 (**R-E1**–**R-E3**) and add **R-E5**–**R-E7** when **3.5** lands. **3.7** — `curl` JSON **200** verified; file check pending **3.5**.
 
 ---
 

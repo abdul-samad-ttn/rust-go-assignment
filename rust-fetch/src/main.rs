@@ -9,9 +9,10 @@ mod routes;
 use routes::register_routes;
 
 // `mod` here registers the folder with the compiler (via each folder’s `mod.rs`).
-// Handler and model code can then be imported anywhere as `crate::handlers::…` / `crate::models::…`.
+// Handler, model, util code can then be imported anywhere as `crate::handlers::…` / `crate::models::…`.
 mod handlers;
 mod models;
+mod util;
 
 fn create_app() -> Router {
     let router = Router::new();
