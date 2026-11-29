@@ -8,7 +8,7 @@
 | **Pairs with** | [02-design.md](./02-design.md) (**3rd**) on Step 1; **1st** README for layout |
 | **Index** | [00-document-guide.md](./00-document-guide.md) · **IDs:** [04-glossary-and-ids.md](./04-glossary-and-ids.md) |
 
-**Repository:** `rust_go_assignment` · **Last updated:** 2026-11-26  
+**Repository:** `rust_go_assignment` · **Remote:** `github.com/abdul-samad-ttn/rust-go-assignment` · **Last updated:** 2026-11-29  
 **How to use:** Work **Step 0 → Step 6** in order. Task IDs: `step.task` (e.g. **1.3** = Step 1, task 3).
 
 ---
@@ -17,9 +17,10 @@
 
 | Field | Value |
 |-------|--------|
-| **Current step** | **2** — repository scaffold (**your work now**) |
-| **Next step** | **3** — Rust `rust-fetch` after **2.1**–**2.5** done |
-| **Last finished task** | 1.7 (Step 1 design signed off) |
+| **Current step** | **3** — Rust `rust-fetch` |
+| **Next task** | **3.2** — **GET `/fetch`** |
+| **Then** | **3.3**–**3.7** (fetch, merge, file write, errors) |
+| **Last finished task** | **3.1** (Axum on **8081**; `constants`; manual curl OK) |
 
 *Update this box when you finish a step.*
 
@@ -31,8 +32,8 @@
 |------|-------|------|--------|------------------|------------|
 | **0** | P0 | Requirements gathering | **Done** | **2nd** | 0.1 – 0.5 |
 | **1** | P1 | Design & decisions | **Done** | **3rd** | 1.1 – 1.7 |
-| **2** | P2 | Repository scaffold | **In progress** | **4th** + **1st** | 2.1 – 2.5 |
-| **3** | P3 | Rust `rust-fetch` | Not started | **4th** + **2nd** §1 | 3.1 – 3.7 |
+| **2** | P2 | Repository scaffold | **Done** | **4th** + **1st** | 2.1 – 2.5 |
+| **3** | P3 | Rust `rust-fetch` | **In progress** | **4th** + **2nd** §1 | 3.1 – 3.7 |
 | **4** | P4 | Go `go-serve` | Not started | **4th** + **2nd** §2 | 4.1 – 4.7 |
 | **5** | P5 | Integration & acceptance | Not started | **4th** + **2nd** §7 | 5.1 – 5.5 |
 | **6** | P6 | Submission | Not started | **4th** + **1st** | 6.1 – 6.3 |
@@ -48,6 +49,11 @@
 | 3 | 2026-11-26 | Numbered doc ranks + `00–03` filenames | Step 0 |
 | 4 | 2026-11-27 | Owner Step 1 decisions + error matrix in **3rd** doc | Step 1 |
 | 5 | 2026-11-27 | Owner signed off **3rd** §3 data contract, §4 errors, §5 tests, §6 tooling | Step 1 |
+| 6 | 2026-11-29 | `rust-fetch/` Cargo project; root `.gitignore`; `data/.gitkeep` | Step 2 |
+| 7 | 2026-11-29 | Git `main`, `origin`, initial commit; docs + scaffold pushed to GitHub | Step 2 **2.5** |
+| 8 | 2026-11-29 | Assignment PDF gitignored; spec lives in **2nd** doc only | Step 2 **2.4** |
+| 9 | 2026-11-29 | `go-serve/`: `go mod init`, stub `main.go`; `go run` prints Hello World | Step 2 **2.2** — **Step 2 complete** |
+| 10 | 2026-11-29 | `rust-fetch`: Axum + Tokio on **8081**; `src/constants.rs`; curl reaches server | Step 3 **3.1** |
 | — | — | — | — |
 
 ---
@@ -94,11 +100,11 @@
 
 | ID | Task | Done |
 |----|------|------|
-| 2.1 | Create `rust-fetch/` (Cargo) | [ ] |
-| 2.2 | Create `go-serve/` (`go mod init`, etc.) | [ ] |
-| 2.3 | Create `data/` + policy (commit vs gitignore) | [ ] |
-| 2.4 | Root `.gitignore` for Rust + Go + `data/` | [ ] |
-| 2.5 | Initialize git; plan public remote | [ ] |
+| 2.1 | Create `rust-fetch/` (Cargo) | [x] |
+| 2.2 | Create `go-serve/` (`go mod init`, etc.) | [x] |
+| 2.3 | Create `data/` + policy (commit vs gitignore) | [x] |
+| 2.4 | Root `.gitignore` for Rust + Go + `data/` | [x] |
+| 2.5 | Initialize git; public `origin`; push to GitHub | [x] |
 
 **Exit criteria (Step 2):** Both projects build (stubs OK); layout matches spec.
 
@@ -111,7 +117,7 @@
 
 | ID | Task | Req | Done |
 |----|------|-----|------|
-| 3.1 | Axum server on **8081** | R-2 | [ ] |
+| 3.1 | Axum server on **8081** | R-2 | [x] |
 | 3.2 | **GET `/fetch`** | R-3 | [ ] |
 | 3.3 | Concurrent GET posts **1** and **2** | R-4 | [ ] |
 | 3.4 | Merge into one collection | R-5 | [ ] |
@@ -160,7 +166,7 @@
 
 | ID | Task | Done |
 |----|------|------|
-| 6.1 | Repository **public** on GitHub | [ ] |
+| 6.1 | Repository **public** on GitHub | [x] |
 | 6.2 | **1st** README: clone, build, curl | [ ] |
 | 6.3 | Submit repo URL per brief | [ ] |
 
