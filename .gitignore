@@ -1,0 +1,36 @@
+# --- Rust ---
+**/target/
+
+# --- Go ---
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.work
+go.work.sum
+
+# Local Go binaries (if you use `go build -o bin/`)
+go-serve/bin/
+
+# --- Local reference only (not submitted; requirements live in doc/) ---
+Rust_Go_Application_Assignment.pdf
+
+# --- Generated data (D-7) ---
+data/posts.json
+
+# --- Secrets / local env ---
+.env
+.env.*
+
+# --- IDE / tooling (local only) ---
+.cursor/
+.claude/
+.idea/
+.vscode/
+
+# --- OS ---
+.DS_Store
+Thumbs.db

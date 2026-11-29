@@ -1,0 +1,178 @@
+# [4th] Milestone tracker — Rust + Go hybrid assignment
+
+| | |
+|--|--|
+| **Document rank** | **4th** of 4 · **3rd** in `doc/` (progress / all phases) |
+| **Build step** | **Steps 0–6** — keep open while building |
+| **Read after** | [01-requirements.md](./01-requirements.md) (**2nd**) on first pass |
+| **Pairs with** | [02-design.md](./02-design.md) (**3rd**) on Step 1; **1st** README for layout |
+| **Index** | [00-document-guide.md](./00-document-guide.md) · **IDs:** [04-glossary-and-ids.md](./04-glossary-and-ids.md) |
+
+**Repository:** `rust_go_assignment` · **Last updated:** 2026-11-26  
+**How to use:** Work **Step 0 → Step 6** in order. Task IDs: `step.task` (e.g. **1.3** = Step 1, task 3).
+
+---
+
+## You are here
+
+| Field | Value |
+|-------|--------|
+| **Current step** | **2** — repository scaffold (**your work now**) |
+| **Next step** | **3** — Rust `rust-fetch` after **2.1**–**2.5** done |
+| **Last finished task** | 1.7 (Step 1 design signed off) |
+
+*Update this box when you finish a step.*
+
+---
+
+## Master sequence (Steps 0–6)
+
+| Step | Phase | Name | Status | Primary doc rank | Task range |
+|------|-------|------|--------|------------------|------------|
+| **0** | P0 | Requirements gathering | **Done** | **2nd** | 0.1 – 0.5 |
+| **1** | P1 | Design & decisions | **Done** | **3rd** | 1.1 – 1.7 |
+| **2** | P2 | Repository scaffold | **In progress** | **4th** + **1st** | 2.1 – 2.5 |
+| **3** | P3 | Rust `rust-fetch` | Not started | **4th** + **2nd** §1 | 3.1 – 3.7 |
+| **4** | P4 | Go `go-serve` | Not started | **4th** + **2nd** §2 | 4.1 – 4.7 |
+| **5** | P5 | Integration & acceptance | Not started | **4th** + **2nd** §7 | 5.1 – 5.5 |
+| **6** | P6 | Submission | Not started | **4th** + **1st** | 6.1 – 6.3 |
+
+---
+
+## Implementation log (what you have done)
+
+| # | When | What | Step / refs |
+|---|------|------|-------------|
+| 1 | 2026-11-26 | Initial docs scaffold | Step 0 |
+| 2 | 2026-11-26 | Steps 0–6 + requirement IDs | Step 0 |
+| 3 | 2026-11-26 | Numbered doc ranks + `00–03` filenames | Step 0 |
+| 4 | 2026-11-27 | Owner Step 1 decisions + error matrix in **3rd** doc | Step 1 |
+| 5 | 2026-11-27 | Owner signed off **3rd** §3 data contract, §4 errors, §5 tests, §6 tooling | Step 1 |
+| — | — | — | — |
+
+---
+
+## Step 0 — P0: Requirements gathering
+
+**Goal:** Everyone agrees what “done” means before code.  
+**Doc:** **2nd** — [01-requirements.md](./01-requirements.md) §1–§6.
+
+| ID | Task | Done |
+|----|------|------|
+| 0.1 | Read assignment brief (local); captured in **2nd** doc | [x] |
+| 0.2 | Capture Rust + Go + layout → **2nd** doc §1–§3 | [x] |
+| 0.3 | Capture NFR + acceptance → **2nd** doc §4, §7 | [x] |
+| 0.4 | List open questions → **2nd** doc §6 | [x] |
+| 0.5 | Confirm submission format (public GitHub URL) | [x] |
+
+**Exit criteria (Step 0):** **2nd** doc complete; open items for **3rd** doc.
+
+---
+
+## Step 1 — P1: Design & decisions
+
+**Goal:** Decide paths, JSON, errors, run commands.  
+**Doc:** **3rd** — [02-design.md](./02-design.md) §2–§5.
+
+| ID | Task | Maps to | Done |
+|----|------|---------|------|
+| 1.1 | Path to `data/posts.json` | D-2 | [x] |
+| 1.2 | On-disk JSON structure | D-1 | [x] |
+| 1.3 | Rust concurrency + HTTP client | D-3 | [x] |
+| 1.4 | Rust `/fetch` success response | D-4 | [x] |
+| 1.5 | Go routing + error style | D-5, D-6 | [x] |
+| 1.6 | Error-handling matrix | **3rd** §4 | [x] |
+| 1.7 | Manual test plan | **3rd** §5 | [x] |
+
+**Exit criteria (Step 1):** No blocking TBD in **3rd** doc §2.
+
+---
+
+## Step 2 — P2: Repository scaffold
+
+**Goal:** Empty structure ready for your implementations.
+
+| ID | Task | Done |
+|----|------|------|
+| 2.1 | Create `rust-fetch/` (Cargo) | [ ] |
+| 2.2 | Create `go-serve/` (`go mod init`, etc.) | [ ] |
+| 2.3 | Create `data/` + policy (commit vs gitignore) | [ ] |
+| 2.4 | Root `.gitignore` for Rust + Go + `data/` | [ ] |
+| 2.5 | Initialize git; plan public remote | [ ] |
+
+**Exit criteria (Step 2):** Both projects build (stubs OK); layout matches spec.
+
+---
+
+## Step 3 — P3: Rust — `rust-fetch`
+
+**Goal:** `GET :8081/fetch` → `data/posts.json`.  
+**Doc:** **2nd** — **R-1** – **R-7**.
+
+| ID | Task | Req | Done |
+|----|------|-----|------|
+| 3.1 | Axum server on **8081** | R-2 | [ ] |
+| 3.2 | **GET `/fetch`** | R-3 | [ ] |
+| 3.3 | Concurrent GET posts **1** and **2** | R-4 | [ ] |
+| 3.4 | Merge into one collection | R-5 | [ ] |
+| 3.5 | Write **`data/posts.json`** | R-6 | [ ] |
+| 3.6 | HTTP / JSON / I/O errors | R-7 | [ ] |
+| 3.7 | Manual verify (curl → file) | — | [ ] |
+
+**Step 3 acceptance:** **ACC-1** + **3rd** doc §4 where applicable.
+
+---
+
+## Step 4 — P4: Go — `go-serve`
+
+**Goal:** `GET :8080/serve`; missing file = **G-6**.  
+**Doc:** **2nd** — **G-1** – **G-7**.
+
+| ID | Task | Req | Done |
+|----|------|-----|------|
+| 4.1 | Server on **8080** | G-2 | [ ] |
+| 4.2 | **GET `/serve`** | G-3 | [ ] |
+| 4.3 | Read `data/posts.json` | G-4 | [ ] |
+| 4.4 | JSON + **Content-Type** | G-5 | [ ] |
+| 4.5 | Missing file → **404** + exact error JSON | G-6 | [ ] |
+| 4.6 | Read / encode errors | G-7 | [ ] |
+| 4.7 | Manual verify (with / without fetch) | — | [ ] |
+
+**Step 4 acceptance:** **ACC-2**, **ACC-3**.
+
+---
+
+## Step 5 — P5: Integration & acceptance
+
+| ID | Task | Done |
+|----|------|------|
+| 5.1 | Rust `/fetch` → Go `/serve` | [ ] |
+| 5.2 | Go before fetch → **ACC-3** | [ ] |
+| 5.3 | Error paths (network, corrupt file) | [ ] |
+| 5.4 | **2nd** doc §7 — **ACC-1** – **ACC-5** | [ ] |
+| 5.5 | **1st** README — setup/run commands | [ ] |
+
+**Exit criteria (Step 5):** Every **ACC-x** checked.
+
+---
+
+## Step 6 — P6: Submission
+
+| ID | Task | Done |
+|----|------|------|
+| 6.1 | Repository **public** on GitHub | [ ] |
+| 6.2 | **1st** README: clone, build, curl | [ ] |
+| 6.3 | Submit repo URL per brief | [ ] |
+
+---
+
+## Quick reference: requirement IDs
+
+| Group | IDs | Step | Doc rank |
+|-------|-----|------|----------|
+| Rust | R-1 … R-7 | 3 | **2nd** §1 |
+| Go | G-1 … G-7 | 4 | **2nd** §2 |
+| Non-functional | NFR-1 … NFR-4 | 5–6 | **2nd** §4 |
+| Acceptance | ACC-1 … ACC-5 | 5 | **2nd** §7 |
+
+When you are ready, say **“Step N”**—you implement; the assistant coaches on request.
